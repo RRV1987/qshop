@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class QshopApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(QshopApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(QshopApplication.class, args);
+    }
 }

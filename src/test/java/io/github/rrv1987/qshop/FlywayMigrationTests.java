@@ -12,24 +12,21 @@ import org.springframework.jdbc.core.JdbcTemplate;
 @SpringBootTest
 public class FlywayMigrationTests {
 
-    @Autowired
-    JdbcTemplate jdbcTemplate;
+    @Autowired JdbcTemplate jdbcTemplate;
 
     @Test
     void flywayMigratesEventPublicationTables() {
-        var tables = jdbcTemplate.queryForList(
-                """
-                SELECT table_name
-                FROM information_schema.tables
-                WHERE table_schema = 'public'
-                  AND table_name IN ('event_publication', 'event_publication_archive')
-                """,
-                String.class
-        );
+        var tables =
+                jdbcTemplate.queryForList(
+                        """
+                        SELECT table_name
+                        FROM information_schema.tables
+                        WHERE table_schema = 'public'
+                          AND table_name IN ('event_publication', 'event_publication_archive')
+                        """,
+                        String.class);
 
-        assertThat(tables).containsExactlyInAnyOrder(
-                "event_publication",
-                "event_publication_archive"
-        );
+        assertThat(tables)
+                .containsExactlyInAnyOrder("event_publication", "event_publication_archive");
     }
 }

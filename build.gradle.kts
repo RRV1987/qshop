@@ -1,6 +1,8 @@
 plugins {
 	java
+	jacoco
 	alias(libs.plugins.springBoot)
+	alias(libs.plugins.spotless)
 }
 
 group = "io.github.rrv1987"
@@ -10,6 +12,19 @@ java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(25)
 	}
+}
+
+spotless {
+	java {
+		googleJavaFormat().aosp()
+		removeUnusedImports()
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
+}
+
+jacoco {
+	toolVersion = libs.versions.jacoco.get()
 }
 
 repositories {
@@ -48,5 +63,19 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+	finalizedBy(tasks.jacocoTestReport)
 }
 
+tasks.jacocoTestReport {
+	dependsOn(tasks.test)
+
+	reports {
+		xml.required = true
+		html.required = true
+	}
+}
+
+tasks.check {
+	dependsOn(tasks.spotlessCheck)
+	dependsOn(tasks.jacocoTestReport)
+}
