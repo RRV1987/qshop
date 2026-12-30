@@ -35,3 +35,12 @@ jobs:
 
       - name: Build and Test with Gradle
         run: ./gradlew clean check
+
+      - name: Upload JaCoCo coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-coverage-report
+          path: build/reports/jacoco/test/
+          retention-days: 14
+          if-no-files-found: error
